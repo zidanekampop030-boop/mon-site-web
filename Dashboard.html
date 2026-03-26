@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Dashboard</title>
+    <link rel="stylesheet" href="Dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body data-theme="light">
+    <!-- Sidebar -->
+    <div class="side-menu">
+        <div class="brand-name">
+            <h2><i class="fa-solid fa-graduation-cap"></i> EduLearn-Bebeto</h2>
+        </div>
+        <ul>
+            <li><a href="/dashboard"><i class="fa-solid fa-gauge-high"></i> Dashboard</a></li>
+            <li><a href="/profile"><i class="fa-solid fa-circle-user"></i> Profil</a></li>
+            <li><a href="/courses"><i class="fa-solid fa-book"></i> Cours</a></li>
+            <li><a href="/progress"><i class="fa-solid fa-chart-line"></i> Progression</a></li>
+            <li><a href="/messages"><i class="fa-solid fa-envelope"></i> Messages</a></li>
+            <li><a href="/exams"><i class="fa-solid fa-file-alt"></i> Examens</a></li>
+            <li><a href="/resources"><i class="fa-solid fa-folder-open"></i> Ressources</a></li>
+            <li><a href="/support"><i class="fa-solid fa-headset"></i> Support</a></li>
+            <li><a href="/transactions"><i class="fa-solid fa-credit-card"></i> Transactions</a></li>
+            <li><a href="/transcripts"><i class="fa-solid fa-file-invoice"></i> Transcriptions</a></li>
+            <li><a href="/settings"><i class="fa-solid fa-gear"></i> Paramètres</a></li>
+            <li>
+                <button class="sidebar-theme-btn" onclick="toggleThemeMenu()">
+                    <i class="fa-solid fa-palette" style="color: white; font-size: 1.1rem;"></i>
+                    <span style="color: white;">Mode couleur</span>
+                </button>
+            </li>
+            <li><a href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="header">
+            <div class="nav">
+                <div class="search">
+                    <input type="text" placeholder="Rechercher...">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <button type="submit" class="btn">Rechercher</button>
+                </div>
+
+                <div class="user-profile" onclick="toggleThemeMenu()">
+                    <img src="image.jpg/Untitled.jpg" alt="Profil" class="profile-img">
+                    <span>KAMPOP</span>
+                    <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+                </div>
+                
+                <div id="theme-menu" class="theme-menu" style="display: none;">
+                    <button onclick="setTheme('light')">
+                        <i class="fa-solid fa-sun"></i> Clair (défaut)
+                    </button>
+                    <button onclick="setTheme('dark')">
+                        <i class="fa-solid fa-moon"></i> Sombre
+                    </button>
+                    <div class="color-pickers">
+                        <label>Couleur primaire:
+                            <input type="color" id="primary-color" value="#3b82f6" onchange="updateCustomTheme()">
+                        </label>
+                        <label>Couleur background:
+                            <input type="color" id="bg-color" value="#f1f5f9" onchange="updateCustomTheme()">
+                        </label>
+                    </div>
+                    <button onclick="resetColors()">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <h1>Bienvenue KAMPOP sur votre Dashboard!</h1>
+            <p>Voici un aperçu de votre activité récente et de vos progrès. Cliquez "Mode couleur" sidebar!</p>
+            
+            <div class="stats">
+                <div class="stat-row-small">
+                    <div class="stat">
+                        <h3><i class="fa-solid fa-book" style="color: #3b82f6; font-size: 2rem;"></i> Cours en cours</h3>
+                        <p>12</p>
+                    </div>
+                    <div class="stat">
+                        <h3><i class="fa-solid fa-chart-line" style="color: #10b981; font-size: 2rem;"></i> Progrès global</h3>
+                        <p>78%</p>
+                    </div>
+                    <div class="stat">
+                        <h3><i class="fa-solid fa-envelope" style="color: #ef4444; font-size: 2rem;"></i> Messages non lus</h3>
+                        <p>3</p>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <div class="stat">
+                        <h3><i class="fa-solid fa-calendar-check" style="color: #f59e0b; font-size: 2rem;"></i> Examens</h3>
+                        <p>2</p>
+                    </div>
+                    <div class="stat">
+                        <h3><i class="fa-solid fa-folder-open" style="color: #8b5cf6; font-size: 2rem;"></i> Ressources</h3>
+                        <p>15</p>
+                    </div>
+                    <div class="stat">
+                        <h3><i class="fa-solid fa-credit-card" style="color: #ec4899; font-size: 2rem;"></i> Transactions</h3>
+                        <p>5</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="selection">
+                <h3><i class="fa-solid fa-plus" style="color: white;"></i> Ajouter un nouveau cours</h3>
+            </div>
+            <p class="selection-description">Découvrez nos nouveaux cours et formations</p>
+        </div>
+    </div>
+
+<script>
+function toggleThemeMenu() {
+    const menu = document.getElementById('theme-menu');
+    menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+
+function setTheme(theme) {
+    document.body.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    
+    // Appliquer un effet à l'image de profil selon le thème
+    const img = document.querySelector('.profile-img');
+    if (theme === 'dark') {
+        img.style.filter = 'invert(1)'; // Inversion des couleurs en mode sombre
+    } else if (theme === 'light') {
+        img.style.filter = 'none'; // Pas d'effet en mode clair
+    } else if (theme === 'custom') {
+        // Pour le mode personnalisé, ajuster selon la couleur primaire (ex: teinte)
+        const primary = document.getElementById('primary-color').value;
+        img.style.filter = `hue-rotate(${getHueFromColor(primary)}deg)`; // Rotation de teinte basée sur la couleur primaire
+    }
+    
+    toggleThemeMenu();
+}
+
+function updateCustomTheme() {
+    const primary = document.getElementById('primary-color').value;
+    const bg = document.getElementById('bg-color').value;
+    
+    document.documentElement.style.setProperty('--primary-color', primary);
+    document.documentElement.style.setProperty('--bg-primary', bg);
+    
+    localStorage.setItem('primaryColor', primary);
+    localStorage.setItem('bgColor', bg);
+    
+    // Appliquer l'effet à l'image en mode personnalisé
+    const img = document.querySelector('.profile-img');
+    img.style.filter = `hue-rotate(${getHueFromColor(primary)}deg)`;
+    
+    setTheme('custom');
+}
+
+function resetColors() {
+    document.getElementById('primary-color').value = '#3b82f6';
+    document.getElementById('bg-color').value = '#f1f5f9';
+    document.documentElement.style.setProperty('--primary-color', '#3b82f6');
+    document.documentElement.style.setProperty('--bg-primary', '#f1f5f9');
+    localStorage.removeItem('primaryColor');
+    localStorage.removeItem('bgColor');
+    
+    // Réinitialiser l'effet sur l'image
+    const img = document.querySelector('.profile-img');
+    img.style.filter = 'none';
+    
+    setTheme('light');
+}
+
+// Fonction utilitaire pour extraire la teinte d'une couleur hex
+function getHueFromColor(hex) {
+    const r = parseInt(hex.slice(1, 3), 16) / 255;
+    const g = parseInt(hex.slice(3, 5), 16) / 255;
+    const b = parseInt(hex.slice(5, 7), 16) / 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    let h;
+    if (max === min) h = 0;
+    else if (max === r) h = (g - b) / (max - min);
+    else if (max === g) h = 2 + (b - r) / (max - min);
+    else h = 4 + (r - g) / (max - min);
+    h *= 60;
+    if (h < 0) h += 360;
+    return Math.round(h);
+}
+
+// Load
+let theme = localStorage.getItem('theme') || 'light';
+document.body.setAttribute('data-theme', theme);
+
+// Appliquer l'effet initial à l'image
+const img = document.querySelector('.profile-img');
+if (theme === 'dark') {
+    img.style.filter = 'invert(1)';
+} else if (theme === 'custom' && localStorage.getItem('primaryColor')) {
+    const primary = localStorage.getItem('primaryColor');
+    img.style.filter = `hue-rotate(${getHueFromColor(primary)}deg)`;
+}
+
+if (localStorage.getItem('primaryColor')) {
+    document.getElementById('primary-color').value = localStorage.getItem('primaryColor');
+    document.documentElement.style.setProperty('--primary-color', localStorage.getItem('primaryColor'));
+}
+if (localStorage.getItem('bgColor')) {
+    document.getElementById('bg-color').value = localStorage.getItem('bgColor');
+    document.documentElement.style.setProperty('--bg-primary', localStorage.getItem('bgColor'));
+}
+
+// Close dropdown
+document.addEventListener('click', function(e) {
+    const menu = document.getElementById('theme-menu');
+    const btns = document.querySelector('.sidebar-theme-btn');
+    const profile = document.querySelector('.user-profile');
+    if (!menu.contains(e.target) && !btns.contains(e.target) && !profile.contains(e.target)) {
+        menu.style.display = 'none';
+    }
+});
+</script>
+
+</body>
+</html>
+

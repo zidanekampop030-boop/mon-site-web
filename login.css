@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+* {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(90deg, #e2e2e2, #c9d6ff);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    position: relative;
+    max-width: 420px;
+    width: 100%;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
+    padding: 100px 30px 40px;
+    margin: 0 auto;
+}
+
+
+/* logo styles */
+
+.logo {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    z-index: 3;
+    border: 3px solid #4a90e2;
+}
+
+.form-box.login {
+    width: 100%;
+    position: relative;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.form-box h1 {
+    color: #4a90e2;
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 28px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.form-box p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.input-box {
+    position: relative;
+    margin: 25px 0;
+    width: 100%;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 15px 50px 15px 20px;
+    background: #f8f9fa;
+    font-size: 16px;
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    color: #333;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.input-box input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    background: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.15);
+}
+
+.input-box i {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    font-size: 20px;
+}
+
+.input-box input:focus+i {
+    color: #4a90e2;
+}
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(90deg, #4a90e2, #357abd);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(74, 144, 226, 0.4);
+}
+
+.privacy-checkbox {
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    font-size: 14px;
+    width: 100%;
+}
+
+.privacy-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    accent-color: #4a90e2;
+}
+
+.forgot-link {
+    text-align: right;
+    margin: 15px 0;
+    width: 100%;
+}
+
+.forgot-link a {
+    color: #4a90e2;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.forgot-link a:hover {
+    color: #357abd;
+    text-decoration: underline;
+}
+
+.login-register {
+    text-align: center;
+    margin-top: 25px;
+    width: 100%;
+}
+
+.login-register a {
+    color: #4a90e2;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.login-register a:hover {
+    color: #357abd;
+}
+
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        padding: 80px 20px 30px;
+        max-width: 95%;
+    }
+    .logo {
+        width: 65px;
+        height: 65px;
+    }
+    .form-box h1 {
+        font-size: 24px;
+    }
+    .btn {
+        padding: 15px;
+        font-size: 17px;
+    }
+}
